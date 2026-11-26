@@ -6,21 +6,21 @@ using Resto.Front.Api;
 using Resto.Front.Api.Attributes;
 using Resto.Front.Api.Attributes.JetBrains;
 
-namespace WeightedZeroPriceAlert
+namespace WeightedAlert
 {
     [UsedImplicitly]
     [PluginLicenseModuleId(21150218)]
-    public sealed class WeightedZeroPriceAlertPlugin : IFrontPlugin
+    public sealed class WeightedAlertPlugin : IFrontPlugin
     {
         private readonly Stack<IDisposable> subscriptions = new Stack<IDisposable>();
 
-        public WeightedZeroPriceAlertPlugin()
+        public WeightedAlertPlugin()
         {
-            PluginContext.Log.Info("Initializing WeightedZeroPriceAlertPlugin");
+            PluginContext.Log.Info("Initializing WeightedAlertPlugin");
 
-            subscriptions.Push(new WeightedZeroPriceOrderWatcher());
+            subscriptions.Push(new WeightedOrderWatcher());
 
-            PluginContext.Log.Info("WeightedZeroPriceAlertPlugin started");
+            PluginContext.Log.Info("WeightedAlertPlugin started");
         }
 
         public void Dispose()
@@ -38,7 +38,7 @@ namespace WeightedZeroPriceAlert
                 }
             }
 
-            PluginContext.Log.Info("WeightedZeroPriceAlertPlugin stopped");
+            PluginContext.Log.Info("WeightedAlertPlugin stopped");
         }
     }
 }

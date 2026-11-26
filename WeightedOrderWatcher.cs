@@ -9,9 +9,9 @@ using Resto.Front.Api.Attributes.JetBrains;
 using Resto.Front.Api.Data.Orders;
 using Resto.Front.Api.UI;
 
-namespace WeightedZeroPriceAlert
+namespace WeightedAlert
 {
-    internal sealed class WeightedZeroPriceOrderWatcher : IDisposable
+    internal sealed class WeightedOrderWatcher : IDisposable
     {
         private const string WeightMeasuringUnit = "kg";
         private const string PopupTitle = "Attenzione: verifica articoli a peso";
@@ -19,7 +19,7 @@ namespace WeightedZeroPriceAlert
 
         private readonly CompositeDisposable subscriptions;
 
-        public WeightedZeroPriceOrderWatcher()
+        public WeightedOrderWatcher()
         {
             subscriptions = new CompositeDisposable
             {

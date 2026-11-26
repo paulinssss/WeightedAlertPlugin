@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
-    <AssemblyName>WeightedZeroPriceAlert</AssemblyName>
-    <RootNamespace>WeightedZeroPriceAlert</RootNamespace>
+    <AssemblyName>WeightedAlert</AssemblyName>
+    <RootNamespace>WeightedAlert</RootNamespace>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <OutputPath>bin\$(Configuration)\Resto.Front.Api.WeightedZeroPriceAlert.V8\</OutputPath>
+    <OutputPath>bin\$(Configuration)\Resto.Front.Api.WeightedAlert.V8\</OutputPath>
   </PropertyGroup>
 
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">

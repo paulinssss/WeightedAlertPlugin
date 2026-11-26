@@ -1,4 +1,4 @@
-# WeightedZeroPriceAlert
+# WeightedAlertPlugin
 
 Plugin per **SyrveFront POS** (`.NET Framework 4.7.2`, **API V8**) che avvisa l'operatore prima della stampa del preconto o del passaggio alla schermata pagamenti quando nell'ordine sono presenti articoli venduti a peso (`kg`).
 
@@ -28,20 +28,20 @@ Plugin per **SyrveFront POS** (`.NET Framework 4.7.2`, **API V8**) che avvisa l'
 ## Compilazione
 
 ```powershell
-dotnet build WeightedZeroPriceAlert.csproj --configuration Release
+dotnet build WeightedAlert.csproj --configuration Release
 ```
 
 I file compilati vengono generati direttamente nella cartella pronta per l'installazione:
 
 ```text
-bin\Release\Resto.Front.Api.WeightedZeroPriceAlert.V8\
+bin\Release\Resto.Front.Api.WeightedAlert.V8\
 ```
 
-*(oppure `bin\Debug\Resto.Front.Api.WeightedZeroPriceAlert.V8\` in configurazione Debug).*
+*(oppure `bin\Debug\Resto.Front.Api.WeightedAlert.V8\` in configurazione Debug).*
 
 ## Installazione su SyrveFront
 
 1. Compilare il progetto.
-2. Copiare l'intera cartella `Resto.Front.Api.WeightedZeroPriceAlert.V8` nella directory `Plugins\` di SyrveFront.
-3. Verificare che all'interno siano presenti `WeightedZeroPriceAlert.dll` e `Manifest.xml`.
-4. Riavviare SyrveFront e controllare i log per i messaggi di avvio di `WeightedZeroPriceAlertPlugin`.
+2. Copiare l'intera cartella `Resto.Front.Api.WeightedAlert.V8` nella directory `Plugins\` di SyrveFront.
+3. Verificare che all'interno siano presenti `WeightedAlert.dll` e `Manifest.xml`.
+4. Riavviare SyrveFront e controllare i log per i messaggi di avvio di `WeightedAlertPlugin`.
