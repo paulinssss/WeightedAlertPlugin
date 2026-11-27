@@ -24,6 +24,7 @@ Plugin per **SyrveFront POS** (`.NET Framework 4.7.2`, **API V8**) che avvisa l'
 - `Resto.Front.Api.V8` (`8.7.6032`)
 - `System.Reactive` (`4.2.0`, fornito dall'host SyrveFront)
 - `LicenseModuleId`: `21150218` (configurato in `[PluginLicenseModuleId]` e `Manifest.xml`)
+- **Localizzazione**: file `.resx` standard .NET con satellite assemblies (`en-US\WeightedAlert.resources.dll`, `it-IT\WeightedAlert.resources.dll`, fallback di default in Inglese) e aggiornamento automatico su `CurrentCultureChanged`.
 
 ## Compilazione
 

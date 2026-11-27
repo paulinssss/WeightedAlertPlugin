@@ -3,6 +3,9 @@
     <TargetFramework>net472</TargetFramework>
     <AssemblyName>WeightedAlert</AssemblyName>
     <RootNamespace>WeightedAlert</RootNamespace>
+    <Version>1.1.0</Version>
+    <NeutralLanguage>en</NeutralLanguage>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>bin\$(Configuration)\Resto.Front.Api.WeightedAlert.V8\</OutputPath>
   </PropertyGroup>

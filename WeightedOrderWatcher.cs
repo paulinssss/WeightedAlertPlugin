@@ -8,14 +8,13 @@ using Resto.Front.Api;
 using Resto.Front.Api.Attributes.JetBrains;
 using Resto.Front.Api.Data.Orders;
 using Resto.Front.Api.UI;
+using WeightedAlert.Localization;
 
 namespace WeightedAlert
 {
     internal sealed class WeightedOrderWatcher : IDisposable
     {
         private const string WeightMeasuringUnit = "kg";
-        private const string PopupTitle = "Attenzione: verifica articoli a peso";
-        private const string PopupOkButtonText = "OK";
 
         private readonly CompositeDisposable subscriptions;
 
@@ -47,14 +46,14 @@ namespace WeightedAlert
                 $"[{triggerName}] Order #{order.Number}: found {weightedItems.Count} weighted (kg) item(s): {string.Join(", ", formattedEntries)}");
 
             var itemsList = string.Join(Environment.NewLine, formattedEntries.Select(entry => "- " + entry));
-            var message = "Attenzione: all'interno dell'ordine sono presenti i seguenti articoli a peso:" +
+            var message = Strings.PopupMessageHeader +
                           Environment.NewLine + Environment.NewLine +
                           itemsList +
                           Environment.NewLine + Environment.NewLine +
-                          "Controllare che quantità e prezzi siano corretti.";
+                          Strings.PopupMessageFooter;
 
             // Modal popup with single OK button; returning normally lets SyrveFront proceed.
-            vm.ShowOkPopup(PopupTitle, message, PopupOkButtonText);
+            vm.ShowOkPopup(Strings.PopupTitle, message, Strings.PopupOkButtonText);
         }
 
         private static IReadOnlyList<IOrderProductItem> FindWeightedOrderItems([NotNull] IOrder order)
@@ -89,7 +88,7 @@ namespace WeightedAlert
                 : WeightMeasuringUnit;
             var formattedAmount = item.Amount.ToString("0.000", CultureInfo.CurrentCulture);
             var formattedPrice = item.Price.ToString("0.00", CultureInfo.CurrentCulture);
-            return $"{name} — Quantità: {formattedAmount} {unit} — Prezzo: {formattedPrice}";
+            return string.Format(CultureInfo.CurrentCulture, Strings.ItemEntryFormat, name, formattedAmount, unit, formattedPrice);
         }
 
         private static string GetDisplayName([NotNull] IOrderProductItem item)

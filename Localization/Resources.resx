@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="PopupTitle" xml:space="preserve">
+    <value>Warning: check weighted items</value>
+  </data>
+  <data name="PopupOkButtonText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="PopupMessageHeader" xml:space="preserve">
+    <value>Warning: the following weighted items are present in the order:</value>
+  </data>
+  <data name="PopupMessageFooter" xml:space="preserve">
+    <value>Please verify that quantities and prices are correct.</value>
+  </data>
+  <data name="ItemEntryFormat" xml:space="preserve">
+    <value>{0} — Quantity: {1} {2} — Price: {3}</value>
+  </data>
+</root>

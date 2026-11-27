@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="PopupTitle" xml:space="preserve">
+    <value>Attenzione: verifica articoli a peso</value>
+  </data>
+  <data name="PopupOkButtonText" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="PopupMessageHeader" xml:space="preserve">
+    <value>Attenzione: all'interno dell'ordine sono presenti i seguenti articoli a peso:</value>
+  </data>
+  <data name="PopupMessageFooter" xml:space="preserve">
+    <value>Controllare che quantità e prezzi siano corretti.</value>
+  </data>
+  <data name="ItemEntryFormat" xml:space="preserve">
+    <value>{0} — Quantità: {1} {2} — Prezzo: {3}</value>
+  </data>
+</root>
