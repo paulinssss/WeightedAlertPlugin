@@ -1,48 +1,48 @@
 # WeightedAlertPlugin
 
-Plugin per **SyrveFront POS** (`.NET Framework 4.7.2`, **API V8**) che avvisa l'operatore prima della stampa del preconto o del passaggio alla schermata pagamenti quando nell'ordine sono presenti articoli venduti a peso (`kg`).
+Plugin for **SyrveFront POS** (`.NET Framework 4.7.2`, **API V8**) that alerts the operator before printing a guest bill or navigating to the payment screen whenever the order contains items sold by weight (`kg`).
 
-## Funzionalità
+## Features
 
-- **Eventi intercettati** (`INotificationService`):
-  - `BeforeOrderBill` — prima della stampa del preconto (guest-bill).
-  - `NavigatingToPaymentScreen` — al passaggio dalla schermata ordine alla schermata pagamenti/totale.
-- **Filtro articoli**:
-  - Ispeziona tutte le voci `IOrderProductItem` attive (`!item.Deleted`) dell'ordine corrente.
-  - Seleziona gli articoli la cui unità di misura (`IProduct.MeasuringUnitName`) è `"kg"` (confronto case-insensitive, con trim).
-- **Popup operatore** (`IViewManager.ShowOkPopup`):
-  - Se viene trovato almeno un articolo in `kg`, mostra un popup modale bloccante con pulsante singolo **OK** elencando per ogni voce:
-    - **Nome articolo** (`ProductCustomName` se valorizzato, altrimenti `Product.Name`)
-    - **Quantità** (`IOrderCookingItem.Amount` con 3 decimali + unità)
-    - **Prezzo** (`IOrderProductItem.Price` con 2 decimali)
-  - Alla pressione di **OK** il controllo torna a SyrveFront e l'operazione originale (stampa preconto o apertura pagamenti) prosegue regolarmente.
-  - Se nell'ordine non ci sono articoli in `kg`, non viene mostrato nulla.
+- **Intercepted events** (`INotificationService`):
+  - `BeforeOrderBill` — before printing the guest bill.
+  - `NavigatingToPaymentScreen` — when navigating from the order screen to the payment/total screen.
+- **Item filter**:
+  - Inspects all active `IOrderProductItem` entries (`!item.Deleted`) in the current order.
+  - Selects items whose measuring unit (`IProduct.MeasuringUnitName`) is `"kg"` (case-insensitive, trimmed comparison).
+- **Operator popup** (`IViewManager.ShowOkPopup`):
+  - If at least one `kg` item is found, displays a blocking modal popup with a single **OK** button listing for each item:
+    - **Item name** (`ProductCustomName` if set, otherwise `Product.Name`)
+    - **Quantity** (`IOrderCookingItem.Amount` with 3 decimals + unit)
+    - **Price** (`IOrderProductItem.Price` with 2 decimals)
+  - Pressing **OK** returns control to SyrveFront and the original operation (guest bill printing or opening the payment screen) proceeds normally.
+  - If there are no `kg` items in the order, nothing is shown.
 
-## Requisiti Tecnici
+## Technical Requirements
 
 - `.NET Framework 4.7.2` (`net472`)
 - `Resto.Front.Api.V8` (`8.7.6032`)
-- `System.Reactive` (`4.2.0`, fornito dall'host SyrveFront)
-- `LicenseModuleId`: `21150218` (configurato in `[PluginLicenseModuleId]` e `Manifest.xml`)
-- **Localizzazione**: file `.resx` standard .NET con satellite assemblies (`en-US\WeightedAlert.resources.dll`, `it-IT\WeightedAlert.resources.dll`, fallback di default in Inglese) e aggiornamento automatico su `CurrentCultureChanged`.
+- `System.Reactive` (`4.2.0`, provided by the SyrveFront host)
+- `LicenseModuleId`: `21150218` (configured in `[PluginLicenseModuleId]` and `Manifest.xml`)
+- **Localization**: standard .NET `.resx` files with satellite assemblies (`en-US\WeightedAlert.resources.dll`, `it-IT\WeightedAlert.resources.dll`, English default fallback) and automatic updates on `CurrentCultureChanged`.
 
-## Compilazione
+## Building
 
 ```powershell
 dotnet build WeightedAlert.csproj --configuration Release
 ```
 
-I file compilati vengono generati direttamente nella cartella pronta per l'installazione:
+Compiled files are output directly into the deployment-ready folder:
 
 ```text
 bin\Release\Resto.Front.Api.WeightedAlert.V8\
 ```
 
-*(oppure `bin\Debug\Resto.Front.Api.WeightedAlert.V8\` in configurazione Debug).*
+*(or `bin\Debug\Resto.Front.Api.WeightedAlert.V8\` in Debug configuration).*
 
-## Installazione su SyrveFront
+## Installation in SyrveFront
 
-1. Compilare il progetto.
-2. Copiare l'intera cartella `Resto.Front.Api.WeightedAlert.V8` nella directory `Plugins\` di SyrveFront.
-3. Verificare che all'interno siano presenti `WeightedAlert.dll` e `Manifest.xml`.
-4. Riavviare SyrveFront e controllare i log per i messaggi di avvio di `WeightedAlertPlugin`.
+1. Build the project.
+2. Copy the entire `Resto.Front.Api.WeightedAlert.V8` folder into the SyrveFront `Plugins\` directory.
+3. Verify that `WeightedAlert.dll` and `Manifest.xml` are present inside the folder.
+4. Restart SyrveFront and check the logs for `WeightedAlertPlugin` startup messages.

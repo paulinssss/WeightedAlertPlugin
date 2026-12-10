@@ -1,16 +1,16 @@
 # Changelog
 
-Tutte le modifiche rilevanti a **WeightedAlertPlugin** sono documentate in questo file.
-Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il versionamento segue [Semantic Versioning](https://semver.org/lang/it/).
+All notable changes to **WeightedAlertPlugin** are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.1.0] - 2026-11-27
-### Aggiunto
-- Supporto multilingua tramite file `.resx` standard .NET (`Resources.resx` in Inglese come fallback di default, `Resources.en-US.resx` e `Resources.it-IT.resx`) con generazione automatica dei satellite assemblies (`en-US\` e `it-IT\WeightedAlert.resources.dll`).
-- Lettura della cultura del terminale SyrveFront all'avvio (`GetHostTerminalSettings`) e aggiornamento dinamico su `CurrentCultureChanged`.
+### Added
+- Multilingual support via standard .NET `.resx` files (`Resources.resx` in English as default fallback, `Resources.en-US.resx`, and `Resources.it-IT.resx`) with automatic generation of satellite assemblies (`en-US\` and `it-IT\WeightedAlert.resources.dll`).
+- Reading of the SyrveFront terminal culture on startup (`GetHostTerminalSettings`) and dynamic updates on `CurrentCultureChanged`.
 
 ## [1.0.0] - 2026-11-27
-### Aggiunto
-- Prima versione del plugin SyrveFront POS (API V8) per l'avviso su articoli venduti a peso (`kg`).
-- Sottoscrizione agli eventi `BeforeOrderBill` e `NavigatingToPaymentScreen` tramite `INotificationService`.
-- Popup modale (`IViewManager.ShowOkPopup`) con riepilogo di nome articolo, quantità (3 decimali) e prezzo (2 decimali) per ogni voce attiva in `kg`.
-- Versionamento assembly nel `.csproj` e log della versione all'avvio del plugin.
+### Added
+- Initial release of the SyrveFront POS (API V8) plugin for alerting on items sold by weight (`kg`).
+- Subscription to `BeforeOrderBill` and `NavigatingToPaymentScreen` events via `INotificationService`.
+- Modal popup (`IViewManager.ShowOkPopup`) summarizing item name, quantity (3 decimals), and price (2 decimals) for every active `kg` item.
+- Assembly versioning in `.csproj` and version logging on plugin startup.
